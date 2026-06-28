@@ -3,7 +3,6 @@ import './App.css';
 import { BrowserRouter as Router, Routes, Route} from 'react-router-dom'
 import Player from './components/Player';
 import Nsfw from './pages/NSFW/Nsfw';
-import LandingPage from './pages/LandingPage/LandingPage';
 import Choice from './pages/Choice/Choice';
 import ClassyButt from './pages/ClassyButt/ClassyButt';
 import Failed from './pages/ClassyButt/Failed';
@@ -32,7 +31,7 @@ function App() {
           <Route path='/choice' element={<Choice />} />
           <Route path='/failed' element={<Failed />} />
           <Route path='/welcome' element={<ClassyButt />} />
-          <Route path='/mintOnHold' element={<Mint />} />
+          <Route path='/mint' element={<Mint />} />
 
           <Route path='*' element={<NotFound/>} />
         </Routes>

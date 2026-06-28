@@ -1,7 +1,7 @@
 import React from 'react'
 
 function NotFound() {
-    const bgImg = "https://ik.imagekit.io/qljqw3tvn/ibbutt/bg/galaxy_I%20am%20high!__ELVcV8-GvE.png?updatedAt=1755414420030"
+    const bgImg = "/images/not-found-background.jpg"
   return (
     <div className='nsfw-container'>
         <img src={bgImg} alt="" className="container-bg-img" />

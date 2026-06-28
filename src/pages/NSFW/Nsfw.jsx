@@ -5,11 +5,12 @@ import { useState } from 'react';
 function Nsfw({passMusicFlag}) {
     const navigate = useNavigate();
 
-    const bgImg = "https://ik.imagekit.io/qljqw3tvn/ibbutt/bg/rainbow%20gradient_M_%20Feeling%20Lucky!__VIzKr1PEAe.png"
-    const jointImg = "https://ik.imagekit.io/qljqw3tvn/ibbutt/joint-removebg-preview_3HLzNU2cK.png"
-    const lighter = "https://ik.imagekit.io/qljqw3tvn/ibbutt/lighter/Lighton_unbranded_kdgd4CLcv.png?updatedAt=1755585892130"
-    const smokeImg= "https://ik.imagekit.io/qljqw3tvn/ibbutt/white_cough%20cough__VdGIYUmW4.png?updatedAt=1755421824410"
+    const bgImg = "/images/nsfw-background.jpg"
+    const jointImg = "/images/nsfw-joint.png"
+    const lighter = "/images/nsfw-lighter.png"
+    const smokeImg= "/images/smoke.png"
     const [lighterVisible, setLighterVisible] = useState(false)
+    const [cursorPosition, setCursorPosition] = useState({ x: -200, y: -200 })
 
     const handleClick = ()=>{
         passMusicFlag(true)
@@ -22,7 +23,12 @@ function Nsfw({passMusicFlag}) {
 
   return (
     <>
-    <div className='nsfw-container'>
+    <div
+        className='nsfw-container custom-lighter-cursor'
+        onPointerMove={({ clientX, clientY }) => {
+            setCursorPosition({ x: clientX, y: clientY })
+        }}
+    >
         <img src={bgImg} alt="" className="nsfw-bg-img" />
         <h1>420Butts</h1>
 
@@ -35,7 +41,6 @@ function Nsfw({passMusicFlag}) {
                 onClick={()=>handleClick()} 
             />
 
-            {lighterVisible && <img className='lighter-nsfw' src={lighter} alt="lighter" />}
             {lighterVisible && <img className='smoke-nsfw' src={smokeImg} alt="smoke" />}
         </div>
 
@@ -43,6 +48,16 @@ function Nsfw({passMusicFlag}) {
             NSFW: Enter at your own risk!
         </h2>
 
+        <img
+            className={`lighter-cursor ${lighterVisible ? 'lighter-cursor-burning' : ''}`}
+            src={lighter}
+            alt=""
+            aria-hidden="true"
+            style={{
+                left: cursorPosition.x,
+                top: cursorPosition.y
+            }}
+        />
 
     </div>
      

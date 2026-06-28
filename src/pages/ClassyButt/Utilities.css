@@ -9,6 +9,7 @@
     justify-content: center;
     align-items: center;
 
+    margin-top: 0.2rem;
     /* padding-bottom: 50px; */
     background-image: repeating-linear-gradient(white 0px, white 24px, steelblue 25px);
     /* background: url("https://res.cloudinary.com/danielmeilleurimg/tictactoe/chalkboard-250");
@@ -94,6 +95,31 @@
 
 .banner-text>a{
     color: blue;
+}
+
+/* Mint button styles for Utilities page */
+.mint-nav-btn{
+    display: block;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: 0.3rem solid #c44569;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    text-shadow: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.mint-nav-btn:hover{
+    background: linear-gradient(135deg, #ee5a24, #ff6b6b);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
 }
 
 

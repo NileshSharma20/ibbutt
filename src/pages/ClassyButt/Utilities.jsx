@@ -1,11 +1,27 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import { motion } from "framer-motion"
 import './Utilities.css'
 import './Make.css'
 import UtilCard from '../../components/UtilCard'
 
 function Utilities() {
+  const navigate = useNavigate()
+  
   return (
     <div className='util-container'>
+      {/* Mint button at the very top */}
+      <div style={{textAlign: 'center', marginBottom: '2rem', marginTop: '2rem'}}>
+        <motion.button 
+          className='mint-nav-btn'
+          onClick={() => navigate('/mint')}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          Mint NFT
+        </motion.button>
+      </div>
+
       <div className="util-cover" >
         Utilities
       </div>
@@ -41,7 +57,12 @@ function Utilities() {
         <div className="banner-text"
           style={{marginBottom:"5rem", textDecoration:"underline", color:"rgba(255,20,0,0.9)"}}
         >
-          Holder Exclusive Discord launching soon.
+          {/* Holder Exclusive Discord launching soon. */}
+        </div>
+        <div className="banner-text"
+          style={{marginBottom:"5rem", textDecoration:"underline", color:"rgba(255,20,0,0.9)"}}
+        >
+          {/* Holder Exclusive Discord launching soon. */}
         </div>
     </div>
   )

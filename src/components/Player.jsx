@@ -3,37 +3,30 @@ import { FaPlay, FaPause } from 'react-icons/fa'
 
 
 const useAudio = ({url,playFlag}) => {
-    const [audio] = useState(new Audio(url))
+    const [audio] = useState(() => new Audio(url))
     const [playing, setPlaying] = useState(false)
 
     const toggle = ()=> {
-        setPlaying(!playing)
-    }
-
-    const autoPlayMusic=() =>{
-        setPlaying(true)
-        audio.play()
+        setPlaying(currentlyPlaying => !currentlyPlaying)
     }
 
     useEffect(()=>{
         if(playFlag){
             setPlaying(true)
-            audio.play()
-            // console.log(`player music flag: ${playFlag}`)
         }
     },[playFlag])
 
     useEffect(()=>{
         playing? audio.play() : audio.pause();
-    },[playing])
+    },[audio, playing])
 
     useEffect(()=>{
-        audio.addEventListener('ended', ()=> autoPlayMusic())
+        audio.loop = true
 
         return ()=>{
-            audio.removeEventListener('ended', ()=> autoPlayMusic())
+            audio.pause()
         }
-    },[])
+    },[audio])
 
     return [playing, toggle]
 }

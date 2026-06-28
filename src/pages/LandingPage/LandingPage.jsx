@@ -15,15 +15,18 @@ function LandingPage() {
 
   // const landingBgCss = 'url(https://ik.imagekit.io/qljqw3tvn/ibbutt/bg/psychedelic_I%20feel%20dizzy...__t08q8NcPB9.png) no-repeat center fixed'
   const clickToPutItInSrc="https://ik.imagekit.io/qljqw3tvn/ibb/click-to-put-opt.gif"
-  const fullButtSrc="https://ik.imagekit.io/qljqw3tvn/ibbutt/butts/caucasian_Light%20Buns!_%20(1)_OD9DFP0Jbo.png?updatedAt=1755415920472"
-  const halfButtSrc="https://ik.imagekit.io/qljqw3tvn/ibbutt/butts/caucasian_Light%20Buns!__K24vtziqVP.png"
-  const jointSrc = "https://ik.imagekit.io/qljqw3tvn/ibbutt/joint-removebg-preview_3HLzNU2cK.png"
+  const fullButtSrc="/images/landing-full-butt.png"
+  const halfButtSrc="/images/landing-half-butt.png"
+  const jointSrc = "/images/landing-joint.png"
 
-  const unlitLighter = "https://ik.imagekit.io/qljqw3tvn/ibbutt/lighter/L.t.1_uLfIwKf3K.png"
-  const litLighter = "https://ik.imagekit.io/qljqw3tvn/ibbutt/lighter/L.t.2_YLuZDZSgqj.png"
+  const unlitLighter = "/images/lighter-unlit.png"
+  const litLighter = "/images/lighter-lit.png"
 
-  const smokeImgSrc= "https://ik.imagekit.io/qljqw3tvn/ibbutt/white_cough%20cough__VdGIYUmW4.png"
-  const burntPartSrc = "https://ik.imagekit.io/qljqw3tvn/ibbutt/Burnt%20Part_lC7vwBSdH.png"
+  const smokeImgSrc= "/images/smoke.png"
+  const burntPartSrc = "/images/burnt-part.png"
+  const landingBackgroundStyle = {
+    "--landing-background": 'url("/images/landing-background.jpg")'
+  }
 
 
   const [cheekWidth, setCheekWidth] = useState(0);
@@ -33,8 +36,6 @@ function LandingPage() {
   const [logicCounter, setLogicCounter] = useState(1)
   const [isAnimating, setIsAnimating] = useState(false)
   const [smoke, setSmoke] = useState(false)
-
-  const [cursorVarint, setCursorVariant] = useState("default")
 
   const isPortrait = useMediaQuery({ query: '(orientation: portrait)' })
 
@@ -69,7 +70,7 @@ function LandingPage() {
   }
 
   const onImgLoad = ({ target: img }) => {
-    const { offsetHeight, offsetWidth } = img;
+    const { offsetWidth } = img;
     setCheekWidth(offsetWidth)
     // console.log(offsetHeight, offsetWidth);
     // console.log(`diff: ${lconWidth/2 - cheekWidth}`)
@@ -86,14 +87,15 @@ function LandingPage() {
   ///////////////////////////////////////////////////////
   useEffect(()=>{
     if(isAnimating && smoke){
-      setTimeout(()=>{
+      const navigationTimer = setTimeout(()=>{
         setIsAnimating(false)
         setSmoke(false)
         navigate('/choice')
       },2300)
-      
+
+      return () => clearTimeout(navigationTimer)
     }
-  },[isAnimating,smoke])
+  },[isAnimating, smoke, navigate])
 
 
   useEffect(()=>{
@@ -133,12 +135,20 @@ function LandingPage() {
               type="video/mp4"/>
     </video> */}
 
-    <div className='landing-container' ref={lconRef}>
+    <div className='landing-container' ref={lconRef} style={landingBackgroundStyle}>
         {!isAnimating && 
         <div className='text-box'>
           <p>Click to put it in!</p>
-          {/* <img className='text-box-img' src='https://ik.imagekit.io/qljqw3tvn/ibbutt/bbq_mHc4OQzGg.gif' alt='Put it in'/> */}
+          {/* <img className='text-box-img' src='https://ik.imagekit.io/qljqw3tvn/ibbutt/bbq_mc4OQzGg.gif' alt='Put it in'/> */}
         </div>}
+
+        {/* Mint button - always visible */}
+        <button 
+          className='mint-nav-btn'
+          onClick={() => navigate('/mint')}
+        >
+          Mint NFT
+        </button>
 
         {isAnimating && !smoke && 
         <div className='text-box'>
@@ -203,14 +213,14 @@ function LandingPage() {
           src={litLighter}
           className='cursor'
           variants={variants}
-          animate={cursorVarint}
+          animate="default"
           />
         :
         <motion.img
           src={unlitLighter} 
           className='cursor'
           variants={variants}
-          animate={cursorVarint}
+          animate="default"
           />}
     </div>
     </BrowserView>
@@ -227,14 +237,20 @@ function LandingPage() {
               type="video/mp4"/>
         </video> */}
         
-        <div className="landing-container" ref={lconRef}
-        // style={{background:`${landingBgCss}`}} 
-        >
+        <div className="landing-container" ref={lconRef} style={landingBackgroundStyle}>
        
         {!isAnimating && 
         <div className='text-box text-mobile'>
           <img className='text-box-img-mobile' src={clickToPutItInSrc} alt='Put it in'/>
         </div>}
+
+        {/* Mint button - always visible on mobile */}
+        <button 
+          className='mint-nav-btn mobile-mint-btn'
+          onClick={() => navigate('/mint')}
+        >
+          Mint NFT
+        </button>
 
         {isAnimating && !smoke && 
         <div className='text-box text-mobile'>
@@ -242,13 +258,13 @@ function LandingPage() {
         </div>}
         
         <img className={`landing-img butt-land ${isPortrait? "butt-land-mobile":""}`} 
-          src="https://ik.imagekit.io/qljqw3tvn/ibbutt/butts/caucasian_Light%20Buns!_%20(1)_OD9DFP0Jbo.png?updatedAt=1755415920472" 
+          src="/images/landing-full-butt.png" 
           alt = "lightbutt"/>
           
           <img className={`butt-half-land ${isPortrait? "butt-half-mobile":""}`} 
             ref={leftCheekRef} 
             onLoad={onImgLoad}
-            src="https://ik.imagekit.io/qljqw3tvn/ibb/butt-half.png" 
+            src="/images/landing-half-butt.png" 
             alt = "lightbutt-half"/>
 
           
@@ -264,7 +280,7 @@ function LandingPage() {
           ref = {jointRef}
         >
         <img className={`joint-land ${isPortrait?"joint-land-mobile":""}`} 
-            src="https://ik.imagekit.io/qljqw3tvn/ibb/joint.png" 
+            src="/images/landing-joint.png" 
             alt = "joint"
             />
           
@@ -272,7 +288,7 @@ function LandingPage() {
           {isAnimating&&smoke?
           <div className={`${isPortrait?"smoke-box-mobile":"smoke-box"}`}>
             <motion.img className={`smoke-img ${isPortrait?"smoke-img-mobile":""}`} 
-              src= "https://ik.imagekit.io/qljqw3tvn/tr:w-400/ibb/smoke.png" 
+              src="/images/smoke.png" 
               alt="smoke"
               initial={{opacity:0}}
               animate={{opacity:1}}
@@ -294,14 +310,14 @@ function LandingPage() {
           src={litLighter} 
           className='cursor'
           variants={variants}
-          animate={cursorVarint}
+          animate="default"
           />
         :
         <motion.img
           src={unlitLighter} 
           className='cursor'
           variants={variants}
-          animate={cursorVarint}
+          animate="default"
           />}
     </div>
       </>
@@ -313,13 +329,19 @@ function LandingPage() {
             <source src="https://ik.imagekit.io/qljqw3tvn/ibb/psy-back.mp4"
               type="video/mp4"/>
       </video> */}
-    <div className="landing-container"
-    style={{background:"url(https://ik.imagekit.io/qljqw3tvn/ibb/psy-still.webp) no-repeat center fixed"}}
-    ref={lconRef}>
+    <div className="landing-container" style={landingBackgroundStyle} ref={lconRef}>
         {!isAnimating && 
         <div className='text-box'>
           <img className='text-box-img' src='https://ik.imagekit.io/qljqw3tvn/ibb/click-to-put-opt.gif' alt='Put it in'/>
         </div>}
+
+        {/* Mint button - always visible */}
+        <button 
+          className='mint-nav-btn'
+          onClick={() => navigate('/mint')}
+        >
+          Mint NFT
+        </button>
 
         {isAnimating && !smoke && 
         <div className='text-box'>
@@ -327,13 +349,13 @@ function LandingPage() {
         </div>}
         
         <img className={`landing-img butt-land ${isPortrait? "butt-land-mobile":""}`} 
-          src="https://ik.imagekit.io/qljqw3tvn/ibb/full-butt.png" 
+          src="/images/landing-full-butt.png" 
           alt = "lightbutt"/>
           
           <img className={`butt-half-land ${isPortrait? "butt-half-mobile":""}`} 
             ref={leftCheekRef} 
             onLoad={onImgLoad}
-            src="https://ik.imagekit.io/qljqw3tvn/ibb/butt-half.png" 
+            src="/images/landing-half-butt.png" 
             alt = "lightbutt-half"/>
 
           
@@ -349,7 +371,7 @@ function LandingPage() {
           ref = {jointRef}
         >
         <img className={`joint-land ${isPortrait?"joint-land-mobile":""}`} 
-            src="https://ik.imagekit.io/qljqw3tvn/ibb/joint.png" 
+            src="/images/landing-joint.png" 
             alt = "joint"
             />
           
@@ -357,14 +379,14 @@ function LandingPage() {
           {isAnimating && smoke?
           <div className={`${isPortrait?"smoke-box-mobile":"smoke-box"}`}>
             <motion.img className={`smoke-img ${isPortrait?"smoke-img-mobile":""}`} 
-              src= "https://ik.imagekit.io/qljqw3tvn/tr:w-400/ibb/smoke.png" 
+              src="/images/smoke.png" 
               alt="smoke"
               initial={{opacity:0}}
               animate={{opacity:1}}
               transition={{duration:0.8}} />
             
             <motion.img className={`burnt-img ${isPortrait?"burnt-img-mobile":""}`} 
-              src= "https://ik.imagekit.io/qljqw3tvn/ibb/burnt-part.png" 
+              src="/images/burnt-part.png" 
               alt="burnt"
               initial={{opacity:0}}
               animate={{opacity:1}}
@@ -379,14 +401,14 @@ function LandingPage() {
           src={litLighter} 
           className='cursor'
           variants={variants}
-          animate={cursorVarint}
+          animate="default"
           />
         :
         <motion.img
           src={unlitLighter} 
           className='cursor'
           variants={variants}
-          animate={cursorVarint}
+          animate="default"
           />}
     </div>
     </>

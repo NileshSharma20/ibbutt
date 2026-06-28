@@ -1,6 +1,5 @@
 import {useState, useEffect, useRef} from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useMediaQuery } from 'react-responsive'
 import "./Choice.css"
 // import ReactHowler from 'react-howler'
 
@@ -9,25 +8,23 @@ function Choice() {
   const [failedFlag, setFailedFlag] = useState(false)
   const [passedFlag, setPassedFlag] = useState(false)
 
-  const bgImg = "https://ik.imagekit.io/qljqw3tvn/ibbutt/bg/psychedelic_I%20feel%20dizzy...__t08q8NcPB9.png"
-  const boobImgSrc="https://ik.imagekit.io/qljqw3tvn/ibbutt/boob-Photoroom-enlarged-upscaled-2_CdsBmt3a7E.png"
-  const buttImgSrc = "https://ik.imagekit.io/qljqw3tvn/ibbutt/butt-Photoroom-enlarged-upscaled_QorIY_hvy.png"
+  const bgImg = "/images/landing-background.jpg"
+  const boobImgSrc="/images/choice-boobs.png"
+  const buttImgSrc = "/images/choice-butt.png"
 
   const audioRef = useRef();
-
-  const isPortrait = useMediaQuery({ query: '(orientation: portrait)' })
 
   useEffect(()=>{
     if(failedFlag){
       navigate('/failed')
     }
-  },[failedFlag])
+  },[failedFlag, navigate])
 
   useEffect(()=>{
     if(passedFlag){
       navigate('/welcome')
     }
-  },[passedFlag])
+  },[passedFlag, navigate])
 
   return (
     <>

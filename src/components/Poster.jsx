@@ -40,7 +40,7 @@ function Poster() {
 
         
         <div className={`${isPortrait?"poster-mid-section":"poster-mid-section-mobile"}`}>
-            <h1 style={{fontFamily:"Didot", fontWeight:"400"}}><a style={{fontWeight:"600", fontFamily:"Didot",}}>Contract</a> was actually written after our developer mixed LSD and Coke and boomed the fuck outta it.</h1>
+            <h1 style={{fontFamily:"Didot", fontWeight:"400"}}><span style={{fontWeight:"600", fontFamily:"Didot"}}>Contract</span> was actually written after our developer mixed LSD and Coke and boomed the fuck outta it.</h1>
         </div>
     </div>
     :
@@ -75,7 +75,7 @@ function Poster() {
 
         
         <div className='poster-mid-section'>
-            <h1 style={{fontFamily:"Didot", fontWeight:"400"}}><a style={{fontWeight:"600", fontFamily:"Didot",}}>Contract</a> was actually written after our developer mixed LSD and Coke and boomed the fuck outta it.</h1>
+            <h1 style={{fontFamily:"Didot", fontWeight:"400"}}><span style={{fontWeight:"600", fontFamily:"Didot"}}>Contract</span> was actually written after our developer mixed LSD and Coke and boomed the fuck outta it.</h1>
         </div>
     </div>
     }

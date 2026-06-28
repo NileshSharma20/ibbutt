@@ -7,8 +7,8 @@ function Failed() {
   const navigate = useNavigate();
   const isPortrait = useMediaQuery({ query: '(orientation: portrait)' })
 
-  const classButtSrc = "https://ik.imagekit.io/qljqw3tvn/ibbutt/mr-ass-flipped-removebg-preview_vGf4T262S.png"
-  const failedBackBg = "https://ik.imagekit.io/qljqw3tvn/ibbutt/bg/rays_Focus...__a0i2nl_gVG.png"
+  const classButtSrc = "/images/classy-character.png"
+  const failedBackBg = "/images/failed-rays.png"
 
   const [returnTrue, setReturnTrue] = useState(false)
 
@@ -17,7 +17,7 @@ function Failed() {
       navigate('/choice')
       // navigate('/', { replace: true })
     }
-  },[returnTrue])
+  },[returnTrue, navigate])
 
   return (
     <>

@@ -16,6 +16,27 @@
     overflow: hidden;
 }
 
+.custom-lighter-cursor,
+.custom-lighter-cursor *{
+    cursor: none;
+}
+
+.lighter-cursor{
+    position: fixed;
+    width: clamp(90px, 10vw, 150px);
+    height: auto;
+    z-index: 1000;
+    pointer-events: none;
+    transform: translate(-18%, -22%) rotate(-8deg);
+    transform-origin: 20% 20%;
+    transition: transform 0.2s ease;
+    will-change: left, top, transform;
+}
+
+.lighter-cursor-burning{
+    transform: translate(-18%, -22%) rotate(-8deg) scale(1.08);
+}
+
 .nsfw-bg-img{
     position: absolute;
     width: 100vw;
@@ -90,7 +111,7 @@
 .lighter-nsfw{
     position: absolute;
     top: 50%;
-    right: 0%;
+    right: 10%;
     transform: translate(100%, 0%);
 
     width: clamp(200px, 5vw,5vw);
@@ -116,8 +137,8 @@
 
 .smoke-nsfw{
     position: absolute;
-    bottom: 110%;
-    right: -10%;
+    bottom: 55%;
+    right: -5%;
     transform: translate(35%, 0);
             /* rotate(35deg); */
 
@@ -158,6 +179,7 @@
     .smoke-nsfw{
         /* width: 20vw; */
         transform: translate(55%, 0);
+        bottom: 85%;
     }
 
     .nsfw-container>h1{
@@ -180,5 +202,16 @@
 
         background-color: black;
         /* font-family: "TheanoDidot"; */
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .custom-lighter-cursor,
+    .custom-lighter-cursor *{
+        cursor: auto;
+    }
+
+    .lighter-cursor{
+        display: none;
     }
 }
