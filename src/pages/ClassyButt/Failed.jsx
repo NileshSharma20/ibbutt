@@ -1,40 +1,36 @@
-import {useState, useEffect} from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useMediaQuery } from 'react-responsive'
-
 
 function Failed() {
   const navigate = useNavigate();
-  const isPortrait = useMediaQuery({ query: '(orientation: portrait)' })
-
-  const classButtSrc = "/images/classy-character.png"
-  const failedBackBg = "/images/failed-rays.png"
-
-  const [returnTrue, setReturnTrue] = useState(false)
-
-  useEffect(()=>{
-    if(returnTrue){
-      navigate('/choice')
-      // navigate('/', { replace: true })
-    }
-  },[returnTrue, navigate])
 
   return (
-    <>
     <div className='failed-back'>
+      <img src="/images/failed-rays.png" alt="" className="failed-back-bg-img" />
+      <img src="/images/trippy-atmosphere.png" alt="" className="failed-trippy" aria-hidden="true" />
 
-      <img src={failedBackBg} alt="" className="failed-back-bg-img" />
-      <p className='failed-text-box'>Get the fuck outta here you uncultured swine!</p>
-    
-      <img className={`classy-butt ${isPortrait ? "classy-butt-mobile":"classy-butt-tab"}`} 
-        src={classButtSrc} alt = "test"/>
-    
-      <div className={` ${isPortrait?"return-btn-mobile":"return-btn"}`} >
+      <section className="failed-panel">
+        <div className="failed-copy">
+          <span className="failed-kicker">CURATORIAL EMERGENCY</span>
+          <h1>Wrong anatomy.</h1>
+          <p>
+            Boobs? In a butt museum? Get the fuck outta here, you uncultured swine.
+            Your wallet privileges are under review.
+          </p>
+          <button className='failed-return-btn' type='button' onClick={() => navigate('/choice')}>
+            Appeal the decision
+          </button>
+        </div>
 
-          <button className='primary-btn' type='button'  onClick={()=>setReturnTrue(true)}>Try Again</button>
-      </div>
+        <div className="failed-character-stage">
+          <span className="failed-verdict">ACCESS DENIED</span>
+          <img
+            className="failed-character"
+            src="/images/classy-character.png"
+            alt="The deeply disappointed museum curator"
+          />
+        </div>
+      </section>
     </div>
-    </>
   )
 }
 

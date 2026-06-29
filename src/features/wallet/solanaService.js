@@ -117,6 +117,30 @@ class SolanaService {
     }
   }
 
+  // Sign a transaction prepared by the museum mint service. Pricing, metadata,
+  // collection verification, and the recipient must be enforced by that service.
+  async signAndSendSerializedTransaction(serializedTransaction) {
+    try {
+      if (!this.wallet || !this.connection) {
+        throw new Error('Wallet not connected');
+      }
+
+      const transactionBytes = Uint8Array.from(
+        atob(serializedTransaction),
+        character => character.charCodeAt(0)
+      );
+      const transaction = Transaction.from(transactionBytes);
+      const response = await this.wallet.signAndSendTransaction(transaction);
+      const signature = response.signature || response;
+
+      await this.connection.confirmTransaction(signature, 'confirmed');
+      return signature;
+    } catch (error) {
+      console.error('Failed to complete museum mint:', error);
+      throw error;
+    }
+  }
+
   // Check if wallet is connected
   isWalletConnected() {
     return this.wallet && this.wallet.isConnected;

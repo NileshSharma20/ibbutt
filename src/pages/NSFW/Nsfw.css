@@ -4,16 +4,26 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 2rem;
+    gap: clamp(0.45rem, 1.2vh, 0.9rem);
     width: 100%;
-    height: 100vh;
-    /* background: url(https://ik.imagekit.io/qljqw3tvn/ibbutt/bg/rainbow%20gradient_M_%20Feeling%20Lucky!__VIzKr1PEAe.png) fixed center no-repeat; */
-    background-size: cover;
-    /* filter: blur(5px); */
-    /* -webkit-filter: blur(5px); */
-    /* z-index:11; */
-
+    height: 100svh;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(133,99,43,0.16), transparent 42%),
+        linear-gradient(90deg, rgba(5,5,8,0.93), rgba(9,8,13,0.7) 50%, rgba(5,5,8,0.93)),
+        var(--nsfw-background) center / cover no-repeat fixed;
     overflow: hidden;
+    isolation: isolate;
+}
+
+.nsfw-container::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        repeating-linear-gradient(90deg, transparent 0, transparent 79px, rgba(205,166,87,0.025) 80px),
+        linear-gradient(180deg, rgba(255,255,255,0.018), transparent 35%);
+    pointer-events: none;
 }
 
 .custom-lighter-cursor,
@@ -23,7 +33,7 @@
 
 .lighter-cursor{
     position: fixed;
-    width: clamp(90px, 10vw, 150px);
+    width: clamp(58px, 7vw, 92px);
     height: auto;
     z-index: 1000;
     pointer-events: none;
@@ -37,36 +47,67 @@
     transform: translate(-18%, -22%) rotate(-8deg) scale(1.08);
 }
 
-.nsfw-bg-img{
-    position: absolute;
-    width: 100vw;
-    height: 100%;
-    z-index: -1;
-    animation: psy-bg 5s infinite 0s linear;
+.nsfw-intro{
+    position: relative;
+    z-index: 3;
+    width: min(760px, 92vw);
+    text-align: center;
 }
 
+.nsfw-intro>span{
+    display: inline-block;
+    margin-bottom: 0.45rem;
+    padding: 0.35rem 0.65rem;
+    border-bottom: 1px solid #cda657;
+    color: #cda657;
+    font-size: clamp(0.58rem, 1vw, 0.78rem);
+    font-weight: 900;
+    letter-spacing: 0.17em;
+}
 
+.nsfw-intro h1{
+    margin: 0;
+    color: #f7efd9;
+    font-size: clamp(3rem, min(7vw, 8vh), 5.8rem);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0 #50306f;
+}
 
-.nsfw-container>h1{
-    font-size: 4rem;
-    font-weight: 600;
-    color: white;
-
-    padding: 0.5rem 1rem;
-
-    background-color: black;
-    /* font-family: "TheanoDidot"; */
+.nsfw-intro p{
+    margin-top: 0.45rem;
+    color: #bcb3c8;
+    font-size: clamp(0.8rem, 1.5vw, 1.05rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .nsfw-container>h2{
-    font-size: 2rem;
+    position: relative;
+    z-index: 3;
+    max-width: min(680px, 88vw);
+    font-size: clamp(0.82rem, 1.4vw, 1rem);
+    text-align: center;
     font-weight: 600;
     color: white;
 
-    padding: 0.5rem 1rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid rgba(205,166,87,0.7);
+    color: #f7efd9;
+    background: rgba(12,11,16,0.92);
+    box-shadow: 0 7px 24px rgba(0,0,0,0.4);
+}
 
-    background-color: black;
-    /* font-family: "TheanoDidot"; */
+.nsfw-container>h2 span{
+    display: block;
+    margin-bottom: 0.1rem;
+    color: #cda657;
+    font-size: 0.62em;
+    font-weight: 900;
+    letter-spacing: 0.16em;
 }
 
 .disappear-anim{
@@ -81,31 +122,118 @@
 .nsfw-img-box{
     position: relative;
     /* width: 60vw; */
-    height: auto;
-
     display: flex;
     justify-content: center;
     align-items: center;
-    /* border: 1px solid red; */
+    z-index: 3;
+    width: min(690px, 66vw);
 }
 
-.jointImg{
-    width: clamp(200px, 35vw,35vw);
-    height: auto;
+.nsfw-art-frame{
+    position: relative;
+    width: 100%;
+    padding: clamp(8px, 1.2vw, 14px);
+    border: clamp(8px, 1.5vw, 16px) ridge #8a672d;
+    background: #171117;
+    box-shadow:
+        inset 0 0 0 2px #2c1d0d,
+        0 0 0 5px rgba(8,8,12,0.92),
+        0 0 0 6px rgba(205,166,87,0.38),
+        0 18px 55px rgba(0,0,0,0.62);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.nsfw-art-frame::after{
+    content: "";
+    position: absolute;
+    inset: clamp(8px, 1.2vw, 14px);
+    z-index: 3;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(4,3,6,0.5) 0%, rgba(4,3,6,0.08) 30%, transparent 52%, rgba(4,3,6,0.28) 100%),
+        linear-gradient(0deg, rgba(4,3,6,0.42) 0%, transparent 38%, rgba(4,3,6,0.12) 100%);
+}
+
+.nsfw-art-frame.is-burning{
+    transform: scale(1.015);
+    box-shadow:
+        inset 0 0 0 2px #2c1d0d,
+        0 0 0 5px rgba(8,8,12,0.92),
+        0 0 0 7px rgba(226,196,127,0.58),
+        0 24px 68px rgba(0,0,0,0.72);
+}
+
+.nsfw-luxury-art{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
-    cursor: pointer;
-    transform: scale(1) rotate(0deg);
-    transition: 0.4s ease-in-out;
-    z-index: 13;
 }
 
-.jointImg:hover{
-    transform: scale(1.1) rotate(-5deg);
+.nsfw-joint-hotspot{
+    position: absolute;
+    left: 29.5%;
+    top: 48%;
+    z-index: 8;
+    width: 8%;
+    height: 24%;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #f5df9e;
+    background: transparent;
+    cursor: none;
 }
 
-@keyframes joint-anim {
-    from{}
-    to{}
+.nsfw-joint-hotspot span{
+    position: absolute;
+    left: 50%;
+    bottom: -0.7rem;
+    padding: 0.15rem 0.28rem;
+    color: #e2c47f;
+    background: rgba(8,8,12,0.76);
+    font-size: clamp(0.42rem, 0.65vw, 0.58rem);
+    letter-spacing: 0.12em;
+    transform: translateX(-50%);
+}
+
+.nsfw-joint-hotspot:focus-visible{
+    outline: 2px solid #e2c47f;
+    outline-offset: 3px;
+}
+
+.nsfw-object-label{
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.55rem;
+    z-index: 7;
+    padding: 0.25rem 0.4rem;
+    color: #d8c69c;
+    background: rgba(8,8,12,0.82);
+    font-size: clamp(0.48rem, 0.8vw, 0.64rem);
+    letter-spacing: 0.1em;
+}
+
+.nsfw-burn-meter{
+    position: relative;
+    z-index: 3;
+    width: min(420px, 70vw);
+    height: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.72);
+    background: rgba(0,0,0,0.45);
+    opacity: 0.55;
+}
+
+.nsfw-burn-meter span{
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #b7f34a, #ff87d7, #fff);
+}
+
+.nsfw-burn-meter.is-burning span{
+    animation: burn-progress 2.65s linear forwards;
 }
 
 .lighter-nsfw{
@@ -137,39 +265,45 @@
 
 .smoke-nsfw{
     position: absolute;
-    bottom: 55%;
-    right: -5%;
-    transform: translate(35%, 0);
-            /* rotate(35deg); */
-
-    width: auto;
+    left: 33.5%;
+    top: 59.5%;
+    z-index: 10;
+    width: clamp(70px, 11vw, 150px);
+    height: auto;
     opacity: 0;
-    height: 60vh;
-    object-fit: cover;
-    cursor: pointer;
-    /* border: 1px solid purple; */
-    /* transition: 0.4s ease-in-out; */
-    z-index: 11;
-
-    animation: smoke-appear 0.5s ease-in 0.8s forwards;
+    pointer-events: none;
+    transform-origin: 50% 100%;
+    animation: joint-smoke-rise 2.1s ease-out 0.12s forwards;
 }
 
-@keyframes smoke-appear {
-    from{
+@keyframes joint-smoke-rise {
+    0%{
         opacity: 0;
-        /* transform: translate(150%, 0%); */
+        transform: translate(-50%, -100%) scale(0.12) rotate(-4deg);
     }
+    28%{
+        opacity: 0.85;
+        transform: translate(-50%, -103%) scale(0.34) rotate(-2deg);
+    }
+    100%{
+        opacity: 0.08;
+        transform: translate(-50%, -132%) scale(0.82) rotate(4deg);
+    }
+}
 
-    to{
-        opacity: 100%;
-        /* transform: translate(100%, 0%); */
-    }
+@keyframes burn-progress {
+    to { width: 100%; }
 }
 
 @media only screen and (max-width: 850px) {
-    .jointImg{
-        /* width: clamp(350px, 80vw,80vw); */
-        width: clamp(100px, 40vw,40vw);
+    .nsfw-container{
+        justify-content: center;
+        gap: clamp(0.45rem, 1vh, 0.7rem);
+        padding: 0.75rem 0;
+    }
+
+    .nsfw-img-box{
+        width: min(90vw, 560px);
     }
 
     .lighter-nsfw{
@@ -182,27 +316,26 @@
         bottom: 85%;
     }
 
-    .nsfw-container>h1{
-        font-size: 4rem;
-        font-weight: 600;
-        color: white;
+    .nsfw-intro{
+        width: 94vw;
+    }
 
-        padding: 0.5rem 1rem;
-
-        background-color: black;
-        /* font-family: "TheanoDidot"; */
+    .nsfw-intro h1{
+        font-size: clamp(3rem, 13vw, 4.7rem);
     }
 
     .nsfw-container>h2{
-        font-size: 1rem;
-        font-weight: 600;
-        color: white;
-
-        padding: 0.5rem 1rem;
-
-        background-color: black;
-        /* font-family: "TheanoDidot"; */
+        padding: 0.55rem 0.75rem;
     }
+
+    .nsfw-joint-hotspot{
+        cursor: pointer;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nsfw-art-frame{ transition: none; }
+    .smoke-nsfw{ animation: none; opacity: 0.8; }
 }
 
 @media (hover: none), (pointer: coarse) {

@@ -6,7 +6,7 @@ function NotFound() {
     <div className='nsfw-container'>
         <img src={bgImg} alt="" className="container-bg-img" />
         <h1>404</h1>
-        <h2>Page Not Found!</h2>
+        <h2>Even our roadmap had more substance than this page.</h2>
     </div>
   )
 }

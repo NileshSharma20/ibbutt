@@ -1,279 +1,844 @@
-.mint-container{
+.museum-mint-page{
+    --museum-ink: #111015;
+    --museum-paper: #fff8df;
+    position: relative;
+    min-height: 100vh;
+    padding: 2rem clamp(1rem, 4vw, 4rem) 5rem;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 8% 15%, rgba(183,243,74,0.18), transparent 23%),
+        radial-gradient(circle at 92% 8%, rgba(255,135,215,0.2), transparent 25%),
+        #141019;
+    color: var(--museum-paper);
+}
+
+.museum-mint-noise{
     position: fixed;
-    top: 0;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    background-image:
+        repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(255,255,255,0.04) 4px),
+        repeating-linear-gradient(90deg, transparent 0, transparent 7px, rgba(255,255,255,0.03) 8px);
+}
+
+.museum-back-button{
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.4);
+    color: var(--museum-paper);
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.museum-back-button:hover{
+    border-color: #b7f34a;
+    color: #b7f34a;
+}
+
+.museum-shop-bar{
+    position: sticky;
+    top: 0.75rem;
+    z-index: 20;
+    width: min(1240px, 96vw);
+    min-height: 68px;
+    margin: 0 auto;
+    padding: 0.6rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    border: 3px solid #fff8df;
+    background: rgba(20,16,25,0.94);
+    box-shadow: 8px 8px 0 #7b21cc;
+    backdrop-filter: blur(14px);
+}
+
+.museum-shop-bar .museum-back-button{
+    width: fit-content;
+}
+
+.museum-shop-brand{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+.museum-shop-brand span{
+    color: #b7f34a;
+    font-size: 0.58rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+}
+
+.museum-shop-brand strong{
+    margin-top: 0.2rem;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+}
+
+.museum-cart-button{
+    justify-self: end;
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid #111;
+    background: #b7f34a;
+    box-shadow: 4px 4px 0 #111;
+    cursor: pointer;
+    color: #111;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.museum-cart-button strong{
+    min-width: 23px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #111;
+    color: #fff8df;
+}
+
+.museum-mint-header{
+    position: relative;
+    z-index: 1;
+    width: min(980px, 94vw);
+    margin: clamp(1.5rem, 4vw, 3.5rem) auto 3rem;
+    text-align: center;
+}
+
+.museum-mint-header>span{
+    display: inline-block;
+    padding: 0.5rem 0.8rem;
+    border: 2px solid #b7f34a;
+    color: #b7f34a;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+}
+
+.museum-mint-header h1{
+    margin: 1.2rem 0;
+    font-size: clamp(3.4rem, 10vw, 9rem);
+    line-height: 0.82;
+    letter-spacing: -0.065em;
+    text-transform: uppercase;
+    text-shadow: 5px 5px 0 #7b21cc;
+}
+
+.museum-mint-header p{
+    max-width: 760px;
+    margin: 1.8rem auto 0;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    line-height: 1.6;
+}
+
+.museum-tier-grid{
+    position: relative;
+    z-index: 1;
+    width: min(1240px, 96vw);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(230px, 1fr));
+    gap: 1rem;
+}
+
+.museum-tier-card{
+    position: relative;
+    min-height: 390px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #211b29;
+    border: 3px solid rgba(255,255,255,0.2);
+    color: var(--museum-paper);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.museum-tier-card::after{
+    content: '';
+    position: absolute;
     left: 0;
-    background-size: cover;
-    background-position: center;
-    z-index: -1;
-    
-    width: 100vw;
-    height: 100vh;
-    background-image: var(--mint-background);
-    background-repeat: no-repeat;
+    right: 0;
+    bottom: 0;
+    height: 7px;
+    background: var(--tier-accent);
 }
 
-.mint-mobile {
-    background-image: var(--mint-background);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+.museum-tier-card:hover,
+.museum-tier-card-selected{
+    border-color: var(--tier-accent);
+    box-shadow: 8px 8px 0 var(--tier-accent);
 }
 
-.mint-text-box{
-    position: relative;
-    z-index: 1;
-    font-size: 4rem;
-    color: white;
-    text-shadow: 1px 1px 0 antiquewhite,
-                 1px 2px 0 antiquewhite,
-                 1px 3px 0 antiquewhite,
-                 1px 4px 5px antiquewhite;
-    text-align: center;
-    margin-bottom: 2rem;
+.museum-tier-card-selected::before{
+    content: 'SELECTED';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.45rem;
+    background: var(--tier-accent);
+    color: #111;
+    font-size: 0.62rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
 }
 
-.mint-text-box h1 {
+.museum-tier-index{
+    color: rgba(255,255,255,0.45);
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+.museum-tier-price{
+    margin: 1.2rem 0 0.5rem;
+    color: var(--tier-accent);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1;
+}
+
+.museum-tier-card h2{
     margin: 0;
-    font-size: 3.5rem;
+    font-size: 1.45rem;
 }
 
-.mint-text-box p {
-    margin: 1rem 0 0 0;
+.museum-tier-badge{
+    margin: 0.8rem 0;
+    padding: 0.3rem 0.45rem;
+    background: rgba(255,255,255,0.1);
+    color: var(--tier-accent);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.museum-tier-card p{
+    margin: 0.2rem 0 1rem;
+    line-height: 1.5;
+}
+
+.museum-tier-card blockquote{
+    margin: auto 0 0;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(255,255,255,0.28);
+    color: #cfc7d4;
+    font-size: 0.88rem;
+    font-style: italic;
+    line-height: 1.45;
+}
+
+.museum-product-action{
+    width: 100%;
+    min-height: 38px;
+    margin-top: 1rem;
+    padding: 0.55rem 0.7rem;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--tier-accent);
+    color: var(--tier-accent);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.museum-tier-card-selected .museum-product-action{
+    background: var(--tier-accent);
+    color: #111;
+}
+
+.museum-checkout-panel{
+    position: relative;
+    z-index: 1;
+    width: min(1050px, 94vw);
+    margin: 5rem auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    border: 6px solid var(--museum-paper);
+    box-shadow: 16px 16px 0 #7b21cc;
+}
+
+.museum-commerce-overlay{
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    padding: 1rem;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    background: rgba(7,5,10,0.82);
+    backdrop-filter: blur(8px);
+}
+
+.museum-cart-modal{
+    position: relative;
+    width: min(720px, 94vw);
+    max-height: 90vh;
+    padding: clamp(1.4rem, 4vw, 2.5rem);
+    overflow-y: auto;
+    border: 6px solid #111;
+    background: #fff8df;
+    box-shadow: 14px 14px 0 #7b21cc;
+    color: #111;
+}
+
+.museum-modal-close{
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 3;
+    width: 42px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 2px solid #111;
+    background: #ff87d7;
+    cursor: pointer;
+    font-size: 1.15rem;
+}
+
+.museum-commerce-eyebrow{
+    color: #7b21cc;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+}
+
+.museum-cart-modal>h2{
+    margin: 0.35rem 0 1.25rem;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+.museum-cart-line{
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    border: 3px solid #111;
+    background: #fff;
+    box-shadow: 6px 6px 0 var(--tier-accent);
+}
+
+.museum-cart-art{
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+    background: var(--tier-accent);
+    border: 3px solid #111;
     font-size: 1.5rem;
+    font-weight: 900;
 }
 
-.text-mobile {
-    position: relative;
-    z-index: 1;
-    color: white;
-    text-shadow: 1px 1px 0 antiquewhite,
-                 1px 2px 0 antiquewhite,
-                 1px 3px 0 antiquewhite,
-                 1px 4px 5px antiquewhite;
-    font-size: 2.8rem;
+.museum-cart-line small{
+    color: #7b21cc;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.museum-cart-line h3{
+    margin: 0.2rem 0;
+    font-size: 1.35rem;
+}
+
+.museum-cart-line p{
+    font-size: 0.86rem;
+    line-height: 1.35;
+}
+
+.museum-cart-line>strong{
+    font-size: 1.35rem;
+}
+
+.museum-cart-actions{
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.museum-remove-cart,
+.museum-checkout-button,
+.museum-empty-cart button{
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    border: 3px solid #111;
+    box-shadow: 4px 4px 0 #111;
+    cursor: pointer;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.museum-remove-cart{
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #fff;
+}
+
+.museum-checkout-button{
+    background: #b7f34a;
+}
+
+.museum-empty-cart{
+    padding: 2rem 1rem;
+    display: grid;
+    place-items: center;
+    gap: 1rem;
+    border: 2px dashed #111;
     text-align: center;
-    margin-bottom: 2rem;
 }
 
-.text-mobile h1 {
-    font-size: 2.5rem;
+.museum-empty-cart>svg{
+    color: #7b21cc;
+    font-size: 3rem;
 }
 
-.text-mobile p {
-    font-size: 1.2rem;
+.museum-empty-cart button{
+    background: #b7f34a;
 }
 
-.mint-content{
+.museum-checkout-modal{
     position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: auto;
-    gap: 2rem;
-    margin-top: 10vh;
+    width: min(980px, 94vw);
+    max-height: 92vh;
+    margin: 0;
+    overflow-y: auto;
 }
 
-.wallet-info{
-    display: flex;
-    flex-direction: column;
-    width: 50vw;
-    background-color: rgba(250, 235, 215, 0.9);
-    border: 0.5rem solid black;
-    padding: 2rem;
-    justify-content: center;
-    align-items: center;
-    border-radius: 15px;
-    backdrop-filter: blur(10px);
+.museum-checkout-close{
+    top: 1rem;
+    right: 1rem;
 }
 
-.wallet-info h3 {
-    margin: 0 0 1rem 0;
+.museum-selected-tier{
+    padding: clamp(1.5rem, 4vw, 3.2rem);
+    background: var(--tier-accent);
+    color: #111;
+}
+
+.museum-selected-tier>span{
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.13em;
+}
+
+.museum-selected-tier h2{
+    margin: 1rem 0 0.3rem;
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+}
+
+.museum-selected-tier>strong{
+    font-size: clamp(2rem, 5vw, 4.8rem);
+}
+
+.museum-selected-tier p{
+    margin: 1.5rem 0 0;
+    font-weight: 800;
+    line-height: 1.55;
+}
+
+.museum-wallet-panel{
+    padding: clamp(1.5rem, 4vw, 3.2rem);
+    background: #fff8df;
+    color: #111;
+}
+
+.museum-wallet-heading{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.museum-wallet-heading>svg{
     font-size: 2rem;
-    color: #333;
 }
 
-.wallet-address{
+.museum-wallet-heading div{
+    min-width: 0;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0.5rem 1rem;
-    margin: 0.5rem 0;
-    min-width: 200px;
-    min-height: 30px;
-    background-color: #f0f0f0;
-    border: 0.2rem solid #333;
-    border-radius: 8px;
+    flex-direction: column;
+}
+
+.museum-wallet-heading span{
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+}
+
+.museum-wallet-heading strong{
+    overflow: hidden;
     font-family: monospace;
     font-size: 1rem;
-    color: #333;
+    text-overflow: ellipsis;
 }
 
-.mint-actions{
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: center;
-}
-
-.mobile-actions {
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.mint-btn{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem 2rem;
-    min-width: 200px;
-    min-height: 50px;
-    background-color: #a4c3b2;
-    font-size: 1.5rem;
-    border: 0.3rem solid black;
-    border-radius: 10px;
-    transition: all 0.3s ease-in-out;
+.museum-connect-button,
+.museum-disconnect-button,
+.museum-final-mint-button{
+    width: 100%;
+    min-height: 54px;
+    margin-top: 0.8rem;
+    padding: 0.8rem 1rem;
+    border: 3px solid #111;
+    box-shadow: 5px 5px 0 #111;
     cursor: pointer;
-    font-weight: bold;
-    color: #333;
+    font-size: 0.92rem;
+    font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
-.mint-btn:hover{
-    transform: scale(1.05);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+.museum-connect-button{
+    background: #9945ff;
+    color: #fff;
 }
 
-.mint-btn:disabled {
-    opacity: 0.5;
+.museum-disconnect-button{
+    background: #f1dfbc;
+}
+
+.museum-final-mint-button{
+    margin-top: 1.4rem;
+    background: var(--tier-accent);
+    font-size: 1rem;
+}
+
+.museum-final-mint-button:disabled{
+    opacity: 0.45;
     cursor: not-allowed;
-    transform: none;
+    box-shadow: none;
 }
 
-.ethereum-btn {
-    background: linear-gradient(135deg, #627eea, #4c63d2);
-    color: white;
-    border-color: #2c3e50;
+.museum-integration-notice{
+    margin: 1.5rem 0 0;
+    padding: 0.85rem;
+    background: #fff0b8;
+    border: 2px dashed #111;
+    font-size: 0.78rem;
+    line-height: 1.45;
 }
 
-.ethereum-btn:hover {
-    background: linear-gradient(135deg, #4c63d2, #627eea);
+.museum-integration-notice code{
+    word-break: break-word;
 }
 
-.solana-btn {
-    background: linear-gradient(135deg, #9945ff, #14f195);
-    color: white;
-    border-color: #2c3e50;
+.museum-mint-status{
+    margin: 1rem 0 0;
+    padding: 0.8rem;
+    background: #e8d6ff;
+    border-left: 5px solid #7b21cc;
+    font-weight: 800;
+    line-height: 1.45;
 }
 
-.solana-btn:hover {
-    background: linear-gradient(135deg, #14f195, #9945ff);
-}
-
-.disconnect-btn {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
-    color: white;
-    border-color: #2c3e50;
-}
-
-.disconnect-btn:hover {
-    background: linear-gradient(135deg, #c0392b, #e74c3c);
-}
-
-.mint-action-btn {
-    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-    color: white;
-    border-color: #c44569;
-    font-size: 1.8rem;
-    min-width: 250px;
-    min-height: 60px;
-}
-
-.mint-action-btn:hover {
-    background: linear-gradient(135deg, #ee5a24, #ff6b6b);
-}
-
-.mint-status{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem 2rem;
-    min-width: 300px;
-    min-height: 40px;
-    background-color: rgba(250, 235, 215, 0.9);
-    border: 0.3rem solid #333;
-    border-radius: 10px;
-    font-size: 1.2rem;
-    color: #333;
+.museum-mint-success{
+    position: relative;
+    z-index: 1;
+    width: min(900px, 92vw);
+    margin: 5rem auto;
+    padding: clamp(2rem, 6vw, 5rem);
+    background: #fff8df;
+    border: 7px solid #111;
+    box-shadow: 18px 18px 0 #b7f34a;
+    color: #111;
     text-align: center;
-    backdrop-filter: blur(10px);
 }
 
-/* Responsive design */
-@media only screen and (max-width: 768px) {
-    .mint-text-box {
-        font-size: 2.5rem;
-        top: 10vh;
-        left: 20vw;
-    }
-    
-    .wallet-info {
-        width: 80vw;
-        padding: 1.5rem;
-    }
-    
-    .wallet-info h3 {
-        font-size: 1.5rem;
-    }
-    
-    .wallet-address {
-        font-size: 0.9rem;
-        min-width: 150px;
-    }
-    
-    .mint-btn {
-        min-width: 180px;
-        min-height: 45px;
-        font-size: 1.2rem;
-        padding: 0.8rem 1.5rem;
-    }
-    
-    .mint-action-btn {
-        min-width: 200px;
-        min-height: 50px;
-        font-size: 1.5rem;
-    }
-    
-    .mint-status {
-        min-width: 250px;
-        font-size: 1rem;
+.museum-success-stamp{
+    display: inline-block;
+    padding: 0.55rem 0.8rem;
+    background: #111;
+    color: #b7f34a;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    transform: rotate(-2deg);
+}
+
+.museum-success-eyebrow{
+    margin: 2rem 0 0.8rem;
+    color: #7b21cc;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+}
+
+.museum-mint-success h2{
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 5.2rem);
+    line-height: 0.98;
+}
+
+.museum-success-roast{
+    max-width: 720px;
+    margin: 1.5rem auto;
+    font-size: 1.2rem;
+    line-height: 1.55;
+}
+
+.museum-mint-success blockquote{
+    margin: 2rem auto;
+    color: #7b21cc;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 900;
+}
+
+.museum-receipt{
+    margin: 2rem 0;
+    padding: 1rem;
+    display: grid;
+    gap: 0.55rem;
+    background: #eee3c9;
+    border: 2px dashed #111;
+    font-family: monospace;
+    text-align: left;
+}
+
+.museum-receipt span{
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.museum-share-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+}
+
+.museum-share-grid button{
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    background: #fff;
+    border: 2px solid #111;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.museum-share-grid button:hover{
+    background: #b7f34a;
+}
+
+.museum-mint-footer{
+    position: relative;
+    z-index: 1;
+    width: min(780px, 90vw);
+    margin: 5rem auto 0;
+    color: #bdb5c2;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+@media only screen and (max-width: 1050px){
+    .museum-tier-grid{
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media only screen and (max-width: 480px) {
-    .mint-text-box {
-        font-size: 2rem;
-        top: 8vh;
-        left: 15vw;
+@media only screen and (max-width: 700px){
+    .museum-mint-page{
+        padding: 1rem 0.85rem 2.5rem;
     }
-    
-    .wallet-info {
-        width: 90vw;
-        padding: 1rem;
+
+    .museum-mint-header{
+        margin: 1rem auto 2rem;
     }
-    
-    .mint-btn {
-        min-width: 160px;
-        min-height: 40px;
+
+    .museum-shop-bar{
+        top: 0.4rem;
+        width: 100%;
+        min-height: 58px;
+        padding: 0.4rem;
+        grid-template-columns: auto 1fr auto;
+        gap: 0.45rem;
+        box-shadow: 5px 5px 0 #7b21cc;
+    }
+
+    .museum-shop-bar .museum-back-button{
+        min-height: 42px;
+        padding: 0.5rem 0.6rem;
+    }
+
+    .museum-shop-bar .museum-back-button span,
+    .museum-cart-button>span{
+        display: none;
+    }
+
+    .museum-shop-brand strong{
         font-size: 1rem;
-        padding: 0.6rem 1.2rem;
     }
-    
-    .mint-action-btn {
-        min-width: 180px;
-        min-height: 45px;
-        font-size: 1.3rem;
+
+    .museum-shop-brand span{
+        font-size: 0.48rem;
+    }
+
+    .museum-cart-button{
+        min-height: 42px;
+        padding: 0.4rem 0.55rem;
+    }
+
+    .museum-mint-header h1{
+        font-size: clamp(3.5rem, 17vw, 6rem);
+    }
+
+    .museum-tier-grid{
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .museum-checkout-panel{
+        grid-template-columns: 1fr;
+    }
+
+    .museum-tier-card{
+        min-width: 0;
+        min-height: 238px;
+        padding: 0.8rem;
+        overflow: hidden;
+        border-width: 2px;
+    }
+
+    .museum-tier-card:hover,
+    .museum-tier-card-selected{
+        box-shadow: 4px 4px 0 var(--tier-accent);
+    }
+
+    .museum-tier-card-selected::before{
+        content: '✓';
+        top: 0.45rem;
+        right: 0.45rem;
+        padding: 0.2rem 0.38rem;
+        font-size: 0.7rem;
+    }
+
+    .museum-tier-index{
+        font-size: 0.62rem;
+    }
+
+    .museum-tier-price{
+        margin: 0.75rem 0 0.35rem;
+        font-size: clamp(1.55rem, 8vw, 2.2rem);
+    }
+
+    .museum-tier-card h2{
+        font-size: 1rem;
+        line-height: 1.05;
+    }
+
+    .museum-tier-badge{
+        max-width: 100%;
+        margin: 0.55rem 0;
+        padding: 0.25rem 0.35rem;
+        overflow: hidden;
+        font-size: 0.54rem;
+        line-height: 1.15;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .museum-tier-card p{
+        margin-bottom: 0;
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: 0.76rem;
+        line-height: 1.28;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+    }
+
+    .museum-tier-card blockquote{
+        display: none;
+    }
+
+    .museum-product-action{
+        min-height: 34px;
+        margin-top: auto;
+        padding: 0.4rem 0.25rem;
+        font-size: 0.58rem;
+    }
+
+    .museum-checkout-panel{
+        margin: 3rem auto;
+        box-shadow: 8px 8px 0 #7b21cc;
+    }
+
+    .museum-checkout-modal{
+        margin: 0;
+    }
+
+    .museum-cart-modal{
+        padding: 1.15rem;
+        border-width: 4px;
+        box-shadow: 8px 8px 0 #7b21cc;
+    }
+
+    .museum-cart-line{
+        grid-template-columns: 62px 1fr;
+        gap: 0.75rem;
+        padding: 0.75rem;
+    }
+
+    .museum-cart-line>strong{
+        grid-column: 2;
+        font-size: 1.1rem;
+    }
+
+    .museum-cart-line p{
+        display: none;
+    }
+
+    .museum-cart-actions{
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .museum-cart-actions button{
+        width: 100%;
+        justify-content: center;
+    }
+
+    .museum-share-grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .museum-receipt span{
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .museum-mint-footer{
+        margin-top: 3rem;
+    }
+}
+
+@media only screen and (max-width: 430px){
+    .museum-share-grid{
+        grid-template-columns: 1fr;
     }
 }

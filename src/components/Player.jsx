@@ -1,24 +1,25 @@
-import { useState, useEffect } from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useState } from 'react'
 import { FaPlay, FaPause } from 'react-icons/fa'
 
 
-const useAudio = ({url,playFlag}) => {
+const useAudio = ({url}) => {
     const [audio] = useState(() => new Audio(url))
     const [playing, setPlaying] = useState(false)
 
-    const toggle = ()=> {
-        setPlaying(currentlyPlaying => !currentlyPlaying)
+    const play = () => {
+        audio.play()
+            .then(() => setPlaying(true))
+            .catch(() => setPlaying(false))
     }
 
-    useEffect(()=>{
-        if(playFlag){
-            setPlaying(true)
+    const toggle = ()=> {
+        if (playing) {
+            audio.pause()
+            setPlaying(false)
+        } else {
+            play()
         }
-    },[playFlag])
-
-    useEffect(()=>{
-        playing? audio.play() : audio.pause();
-    },[audio, playing])
+    }
 
     useEffect(()=>{
         audio.loop = true
@@ -28,20 +29,26 @@ const useAudio = ({url,playFlag}) => {
         }
     },[audio])
 
-    return [playing, toggle]
+    return {playing, toggle, play}
 }
 
-const Player=({url, playFlag})=> {
-    const [playing, toggle] = useAudio({url,playFlag})
+const Player=forwardRef(({url}, ref)=> {
+    const {playing, toggle, play} = useAudio({url})
+
+    useImperativeHandle(ref, () => ({ play }), [play])
 
   return (
     <div>
-        <div className="btn"
+        <button
+            className={`btn ${playing ? 'is-playing' : ''}`}
+            type="button"
+            aria-label={playing ? 'Pause soundtrack' : 'Play soundtrack'}
+            title={playing ? 'Pause the museum soundtrack' : 'Play the museum soundtrack'}
             onClick={toggle}>
                 {playing? <FaPause />:<FaPlay />}
-        </div>
+        </button>
     </div>
   )
-}
+})
 
 export default Player

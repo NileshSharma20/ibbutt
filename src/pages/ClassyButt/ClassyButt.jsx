@@ -1,15 +1,14 @@
 import { useRef } from 'react'
-import { useMediaQuery } from 'react-responsive'
+import { useNavigate } from 'react-router-dom'
 import './Make.css'
-import Socials from '../../components/Socials';
 import "./ClassyButt.css"
 import Utilities from './Utilities';
 import Banner from './Banner';
+import { museumFacts } from '../../data/museumTiers';
 
 function ClassyButt() {
   const posterRef = useRef(null);
-
-  const isPortrait = useMediaQuery({ query: '(orientation: portrait)' })
+  const navigate = useNavigate();
   const classButtSrc = "/images/classy-character.png"
 
   const handleScroll =()=>{
@@ -19,46 +18,59 @@ function ClassyButt() {
   return (
     <>
     <div
-      className='make-container'
+      className='make-container museum-hero'
       style={{"--make-background": 'url("/images/butt-group.jpg")'}}
     >
-      {/* <div className="grid-layout"> */}
-          {/* <div className="poster-container poster-info">
-            <img className={`comic-img poster-img ${isPortrait?"comic-img-portrait":""}`}  
-              src='images/nft-show.gif' alt="comic"/>
-            
-            <div className={`goto-mint-btn ${isMobile? "goto-mint-btn-mobile":""}`} 
-              onClick={()=>setMintFlag(true)}>
-                Get your ass
+      <div className="museum-hero-overlay"></div>
+
+      <button
+        type="button"
+        className="museum-back-btn"
+        onClick={() => navigate(-1)}
+        aria-label="Go back"
+      >
+        <span aria-hidden="true">←</span>
+        <span className="museum-back-btn-label">Back</span>
+      </button>
+
+      <div className="museum-hero-copy">
+        <div className="museum-hero-textblock">
+          <span className="museum-kicker">THE INTERNET'S LEAST NECESSARY ARCHIVE</span>
+          <h1>The NFT Project<br/>That Got Too High</h1>
+          <p className="museum-hero-lede">
+            Congratulations. You picked the butt, passed the only meaningful test in Web3,
+            and discovered a preserved monument to unreasonable confidence.
+          </p>
+        </div>
+
+        <div className="museum-facts">
+          {museumFacts.map(([value, label]) => (
+            <div className="museum-fact" key={label}>
+              <strong>{value}</strong>
+              <span>{label}</span>
             </div>
-          </div> */}
-        
-        {/* <img className={`failed-text-swine ${isPortrait?"failed-text-mobile-success":""}`} 
-            src="https://ik.imagekit.io/qljqw3tvn/ibb/splendor-small.gif" 
-            alt = "test"/> */}
-        <p className='failed-text-box' style={{fontSize:'3rem',wordSpacing:'0.2rem'}}>
-          Splendid! Finally a man of impeccable taste!
-        </p>
-          
-                
-        <img className={`classy-butt ${isPortrait ? "classy-butt-mobile":""}`} 
-          src={classButtSrc} alt = "test"/>
-      
-      
-      <Socials />
+          ))}
+        </div>
+
+        <div className="museum-hero-actions">
+          <button type="button" className="museum-primary-btn" onClick={handleScroll}>
+            Tour the wreckage
+          </button>
+          <button type="button" className="museum-secondary-btn" onClick={() => navigate('/mint')}>
+            Mint a bad decision
+          </button>
+        </div>
+      </div>
+
+      <img className="museum-hero-butt" src={classButtSrc} alt="The museum curator" />
     </div>
     
-    <div  ref={posterRef}>
+    <div ref={posterRef}>
       <Banner />
     </div>
 
     <Utilities />
 
-    <div className="scroll" 
-      onClick={()=>handleScroll()}
-    >
-    </div>
-    
     </>
   )
 }

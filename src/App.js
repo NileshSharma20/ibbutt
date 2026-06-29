@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import './App.css';
 import { BrowserRouter as Router, Routes, Route} from 'react-router-dom'
 import Player from './components/Player';
+import ScrollToTop from './components/ScrollToTop';
 import Nsfw from './pages/NSFW/Nsfw';
 import Choice from './pages/Choice/Choice';
 import ClassyButt from './pages/ClassyButt/ClassyButt';
@@ -13,20 +14,17 @@ import NotFound from './pages/NotFound/NotFound';
 function App() {
   const music_url = "/music/web_music.mp3"
 
-  const [playMusicFlag, setPlayMusicFlag] = useState(false)
-  
-  // useEffect(()=>{
-  //   console.log(`App music flag: ${playMusicFlag}`)
-  // },[playMusicFlag])
+  const playerRef = useRef(null)
 
   return (
     <>
     <Router>
+      <ScrollToTop />
       <div className="container">
 
-      <Player url={music_url} playFlag={playMusicFlag} />
+      <Player ref={playerRef} url={music_url} />
         <Routes>
-          <Route path="/" element={<Nsfw passMusicFlag={setPlayMusicFlag} />} />
+          <Route path="/" element={<Nsfw startMusic={() => playerRef.current?.play()} />} />
           {/* <Route path='/light-it-up' element={<LandingPage />} /> */}
           <Route path='/choice' element={<Choice />} />
           <Route path='/failed' element={<Failed />} />

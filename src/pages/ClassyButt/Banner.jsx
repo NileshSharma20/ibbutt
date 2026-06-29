@@ -5,102 +5,139 @@ import "./Utilities.css"
 function Banner() {
     const isPortrait = useMediaQuery({ query: '(orientation: portrait)' })
 
+    const plaqueCopy = (
+      <>
+        <p>
+          Hand-drawn butts. Psychedelic smoke. One hundred fifty-plus traits. One roadmap
+          written with the sober restraint of a man holding a flamethrower in a fireworks shop.
+        </p>
+        <p>
+          The collection survived. The market sobered up. The roadmap did not.
+        </p>
+      </>
+    )
+
   return (
     <>
-    <div className='util-container'>
+    <div className='util-container museum-paper-section'>
+      <div className="museum-section-heading">
+        <span>EXHIBIT 001</span>
+        <h2>A Brief History of Terrible Confidence</h2>
+        <p>
+          In the early 2020s, sensible adults looked at 10,000 illustrations of butts
+          smoking joints and asked the only question that mattered: “Does this need governance?”
+        </p>
+      </div>
 
-        {/* <div className="banner-content"> */}
-
-            <div className="poster-container poster-info">
-              <img className={`comic-img poster-img ${isPortrait ? "comic-img-portrait":""}`}  
-                src="/images/banner.gif" 
-                alt="comic"/>
-            </div>
-
-            <div className="banner-text">
-              <h2>About the Project</h2>
-              Creating a unique community within the NFT space, focused on the stoner community. We aim to build the StonerVerse, an ecosystem for individuals with a passion for cannabis culture. This universe will include virtual spaces such as the Strip Club, Nuclear-Proof Bunker, and Toilet, where members can explore and discover new opportunities.
-              <br /> Fuck Markets! Smoke some za za!
-            </div>
-
-            <div className="banner-text" style={{marginTop:"2rem "}}>
-              <h2>About the Art</h2>
-              The artwork is straightforward, featuring images of butts smoking joints. This is a dream come true for cannabis enthusiasts. 80 different elements, including the Butt, Roach, Rolling Paper, Ingredients, Smoke, and Background, are featured in the artwork.
-            </div>
-
-            <div className="banner-text" style={{marginTop:"2rem "}}>
-              <h2>Community Benefits</h2>
-              Holders of Booty Puffs NFTs gain exclusive access to our private Discord, special events, merchandise drops, and voting rights for future project decisions. Join the most chill community in Web3!
-            </div>
-
-            <div className="banner-text" style={{marginTop:"2rem "}}>
-              <h2>Tokenomics</h2>
-              Our native token $BUTT will power the entire StonerVerse ecosystem. Earn tokens through community participation, staking your NFTs, and completing stoner challenges. The more you participate, the more you earn!
-            </div>
-
-            {/* The first stoner-only community in the NFT space. Building a stonerverse, and an ecosystem for the stoned-minds. The stonerverse will consist of rooms like the toilet where stoners can come and explore the possibilities. Building a dope Lifestyle with our native token $BUTT. */}
-
-        {/* </div> */}
-    </div>
-        
-    <div className='util-container'>
-          <div className="util-cover">
-              The High Minds behind Booty Puffs 
-          </div>
-
-          {/* <div className="poster-container poster-info"> */}
-              <img className={`comic-img poster-img ${isPortrait ? "comic-img-portrait":""}`} 
-                style={{width:"60vw",transform:"rotate(-2deg)"}} 
-                src="/images/banner-photo.png" 
-                alt="comic"/>
-            {/* </div> */}
-        <div className="banner-text">
-        Founded by <a href="https://twitter.com/snoopthatshit" target="_blank" rel="noreferrer">
-           Snoopthatshit</a>
+      <div className="museum-origin-grid">
+        <div className="poster-container poster-info museum-poster">
+          <img
+            className={`comic-img poster-img ${isPortrait ? "comic-img-portrait":""}`}
+            src="/images/banner.gif"
+            alt="Booty Puffs project archive"
+            loading="lazy"
+          />
         </div>
 
-        <div className="banner-text" style={{marginTop:"2rem "}}>
-          <h2>Meet the Team</h2>
-          Our team consists of passionate cannabis enthusiasts, blockchain developers, and creative artists who share a vision of building the ultimate stoner community in Web3. We're here to make the NFT space more fun and accessible for everyone.
+        <div className="museum-plaque">
+          <span className="museum-plaque-number">ACCESSION NO. 420-BUTT</span>
+          <h3>Untitled Study in Web3 Delusion</h3>
+          {plaqueCopy}
         </div>
+      </div>
 
-        <div className="banner-text" style={{marginTop:"2rem "}}>
-          <h2>Our Mission</h2>
-          To create a safe, inclusive, and entertaining space for cannabis culture within the blockchain ecosystem. We believe in the power of community and the potential of Web3 to bring people together around shared interests and values.
-        </div>
+      <div className="museum-timeline">
+        <article>
+          <strong>2021</strong>
+          <h3>We drew the butts.</h3>
+          <p>This was the good decision. Things escalated immediately afterward.</p>
+        </article>
+        <article>
+          <strong>2022</strong>
+          <h3>We invented the StonerVerse.</h3>
+          <p>Because a website was apparently not enough infrastructure.</p>
+        </article>
+        <article>
+          <strong>2023</strong>
+          <h3>The market found sobriety.</h3>
+          <p>Our tokenomics remained spiritually committed to the bit.</p>
+        </article>
+        <article>
+          <strong>NOW</strong>
+          <h3>Welcome to the museum.</h3>
+          <p>No promises. No staking. Just historically significant cheeks.</p>
+        </article>
+      </div>
+
+      <div className="museum-pencil-divider" aria-hidden="true">
+        <span>next exhibit: the high minds</span>
+      </div>
     </div>
 
-    <div className="util-container">
-      <div className="util-cover">
-        Roadmap
-      </div>
-      <img className={`comic-img poster-img ${isPortrait ? "comic-img-portrait":""}`} 
-                style={{width:"40vw", transform:"rotate(2deg)", border:"3px solid #333"}} 
-                src="/images/banner-gemini.jpg" 
-                alt="comic"/>
-      
-      <div className="banner-text" style={{marginTop:"2rem "}}>
-        <h2>Phase 1: Launch & Community Building</h2>
-        • NFT Collection Launch<br/>
-        • Discord Community Setup<br/>
-        • Social Media Expansion<br/>
-        • Community Events & Giveaways
+    <div className='util-container museum-team-section'>
+      <div className="museum-section-heading museum-section-heading-light">
+        <span>THE HIGH MINDS</span>
+        <h2>Qualified Enough to Build It.<br/>Not Qualified Enough to Stop.</h2>
       </div>
 
-      <div className="banner-text" style={{marginTop:"2rem "}}>
-        <h2>Phase 2: StonerVerse Development</h2>
-        • Virtual Spaces Launch (Strip Club, Bunker, Toilet)<br/>
-        • $BUTT Token Launch<br/>
-        • Staking Rewards Program<br/>
-        • Merchandise Store
+      <img
+        className={`comic-img poster-img museum-team-photo ${isPortrait ? "comic-img-portrait":""}`}
+        src="/images/banner-photo.png"
+        alt="The High Minds behind the project"
+        loading="lazy"
+      />
+
+      <div className="museum-team-caption">
+        <p>
+          Founded by <a href="https://twitter.com/snoopthatshit" target="_blank" rel="noreferrer">Snoopthatshit</a>
+          {' '}and powered by the dangerous belief that every joke needed a smart contract.
+        </p>
+        <small>No founders were doxxed by competence during the making of this exhibit.</small>
       </div>
 
-      <div className="banner-text" style={{marginTop:"2rem "}}>
-        <h2>Phase 3: Ecosystem Expansion</h2>
-        • Gaming Integration<br/>
-        • Metaverse Partnerships<br/>
-        • Real-world Events<br/>
-        • Community Governance DAO
+      <div className="museum-pencil-divider museum-pencil-divider-dark" aria-hidden="true">
+        <span>keep walking: promises ahead</span>
+      </div>
+    </div>
+
+    <div className="util-container museum-roadmap-section">
+      <div className="museum-section-heading">
+        <span>ORIGINAL ROADMAP — RESTORED WITHOUT DIGNITY</span>
+        <h2>The Promises Wing</h2>
+        <p>Please keep your hands, wallets, and expectations behind the velvet rope.</p>
+      </div>
+
+      <div className="museum-roadmap-grid">
+        <article>
+          <span>PHASE 1</span>
+          <h3>Launch & Community</h3>
+          <p><del>Build Discord. Expand socials. Give things away.</del></p>
+          <strong>STATUS: We made a website and felt unstoppable.</strong>
+        </article>
+        <article>
+          <span>PHASE 2</span>
+          <h3>The StonerVerse</h3>
+          <p><del>Strip Club. Nuclear bunker. Toilet. Native token.</del></p>
+          <strong>STATUS: Lost somewhere between the metaverse and the bathroom.</strong>
+        </article>
+        <article>
+          <span>PHASE 3</span>
+          <h3>Ecosystem Expansion</h3>
+          <p><del>Games. Partnerships. Events. DAO governance.</del></p>
+          <strong>STATUS: The ecosystem expanded into a museum gift shop.</strong>
+        </article>
+      </div>
+
+      <div className="museum-curator-note">
+        <strong>CURATOR'S NOTE</strong>
+        <p>
+          The roadmap is displayed for educational purposes. Prolonged exposure may cause
+          secondhand tokenomics, involuntary Discord moderation, or the urge to say “WAGMI.”
+        </p>
+      </div>
+
+      <div className="museum-pencil-divider" aria-hidden="true">
+        <span>next exhibit: utility not found</span>
       </div>
     </div>
   </>

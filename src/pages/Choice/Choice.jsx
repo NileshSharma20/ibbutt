@@ -1,67 +1,48 @@
-import {useState, useEffect, useRef} from 'react'
 import { useNavigate } from 'react-router-dom'
 import "./Choice.css"
-// import ReactHowler from 'react-howler'
 
 function Choice() {
   const navigate = useNavigate();
-  const [failedFlag, setFailedFlag] = useState(false)
-  const [passedFlag, setPassedFlag] = useState(false)
-
-  const bgImg = "/images/landing-background.jpg"
-  const boobImgSrc="/images/choice-boobs.png"
-  const buttImgSrc = "/images/choice-butt.png"
-
-  const audioRef = useRef();
-
-  useEffect(()=>{
-    if(failedFlag){
-      navigate('/failed')
-    }
-  },[failedFlag, navigate])
-
-  useEffect(()=>{
-    if(passedFlag){
-      navigate('/welcome')
-    }
-  },[passedFlag, navigate])
 
   return (
-    <>
-    {/* <video autoPlay muted loop 
-          className='vid-back'
-          poster="https://ik.imagekit.io/qljqw3tvn/ibb/psy-back-still.webp">
-            <source src="https://ik.imagekit.io/qljqw3tvn/ibb/psy-back.mp4"
-              type="video/mp4"/>
-    </video> */}
-    
     <div className='choice-container'>
-
-      <img src={bgImg} alt="backgroundImg" className="choice-bg-img" />
-      
-      <div className="choice-box">
-        <img className='choice-img boobs' 
-          src={boobImgSrc}
-          onClick={()=>setFailedFlag(true)} 
-          alt = "boobs"/>
-
-        {/* <img className='choice-img line' src='https://ik.imagekit.io/qljqw3tvn/ibbutt/line-bulb_AsVq-xxT5D.PNG' alt="line"/> */}
-      
-        <img className='choice-img butt' 
-          src={buttImgSrc}
-          onClick={()=>setPassedFlag(true)}
-          alt = "butts"/>
-      </div>
+      <img src="/images/landing-background.jpg" alt="" className="choice-bg-img" />
+      <img src="/images/trippy-atmosphere.png" alt="" className="choice-trippy" aria-hidden="true" />
 
       <div className="choice-text">
-        <p>Choose wisely!</p>
+        <span>THE CURATOR'S VIBE CHECK</span>
+        <strong>Choose wisely.</strong>
+        <small>One path leads to culture. The other leads to a roadmap.</small>
+      </div>
+
+      <div className="choice-box">
+        <button className="choice-option" type="button" onClick={() => navigate('/failed')}>
+          <span className="choice-option-number">EXHIBIT A</span>
+          <span className="choice-art-frame">
+            <img
+              className='choice-img boobs'
+              src="/images/choice-boobs.png"
+              alt="A suspiciously off-topic pair of boobs"
+            />
+          </span>
+          <span className="choice-option-caption">Tempting distraction</span>
+        </button>
+
+        <span className="choice-or">OR</span>
+
+        <button className="choice-option" type="button" onClick={() => navigate('/welcome')}>
+          <span className="choice-option-number">EXHIBIT B</span>
+          <span className="choice-art-frame">
+            <img
+              className='choice-img butt'
+              src="/images/choice-butt.png"
+              alt="The culturally correct butt"
+            />
+          </span>
+          <span className="choice-option-caption">Historically significant cheeks</span>
+        </button>
       </div>
     </div>
-
-    <audio 
-      src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3" 
-      ref={audioRef} />
-    </>
   )
 }
 
